@@ -1,0 +1,382 @@
+/* ===== Week 9: Typography (2 fonts: body + headings) ===== */
+
+body {
+  font-family: "Caveat", Arial, Helvetica, sans-serif; /* BODY font + fallbacks, make sure you switch your body fonts with your own selection, fallbacks can stay as-is */
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 900px; /* limit line length */
+  margin: 0 auto;   /* center the reading column */
+}
+
+/* HEADINGS font + fallbacks, make sure you switch your heading fonts with your own selection, fallbacks can stay as-is */
+h1,
+h2,
+h3 {
+  font-family: "Cinzel", Georgia, serif;
+}
+
+h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0 0 0.5rem 0;
+}
+
+h2 {
+  font-size: 1.4rem;
+  line-height: 1.3;
+  margin: 1.25rem 0 0.5rem 0;
+}
+
+p {
+  margin: 0 0 1rem 0;
+}
+
+/* Navigation typography */
+header nav a {
+  font-weight: 650;
+}
+ header nav a:focus {
+ outline: 2px solid currentColor;
+ outline-offset: 2px;
+}
+
+/* ===== Week 7: Base styles ===== */
+* { box-sizing: border-box; }
+
+main {
+  padding: 28px;
+}
+
+section {
+  border: 1px solid #ab0a0a;
+  padding: 12px;
+  margin-bottom: 16px; 
+}
+.highlight { 
+  font-weight: bold; 
+}
+
+/* ===== Week 7: Navigation menu using floats ===== */
+header nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* contains floated <li> items */
+}
+
+header nav li {
+  float: left;
+}
+
+header nav a {
+  display: block;
+  padding: 12px 16px;
+  text-decoration: none;
+  border-right: 3px solid #900b0b;
+}
+
+header nav a:hover {
+  text-decoration: underline;
+}
+
+/* ===== Week 11: Full-width hero background (image + overlay gradient) ===== */
+.hero {
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: 64px 16px;
+
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+    url("../img/Colorful-eyes.jpg");
+
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+}
+
+.hero-inner {
+ max-width: 900px;
+ margin: 0 auto;
+}
+
+.hero h2 { margin-top: 0; }
+
+/* ===== Week 11: Subtle header gradient ===== */
+header {
+ background: linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0));
+}
+
+/* ===== Week 7: Cascade demonstration ===== */
+p { line-height: 1.5; }
+.project p { line-height: 1.8; } /* override p for project paragraphs */
+
+/* ===== Week 7: Overlap + transparency ===== */
+.feature {
+  position: relative;
+  display: inline-block;
+}
+
+.feature img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.badge {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 6px 10px;
+  background: rgba(192, 150, 150, 0.6);
+  color: #741313;
+}
+
+/* ===== Week 7: Footer ===== */
+footer {
+  border-top: 1px solid #d06214;
+  padding: 12px 16px;
+}
+
+/* ===== Week 11: CSS sprites for nav icons ===== */
+header nav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 56px;
+}
+
+header nav a.nav-home::before,
+header nav a.nav-work::before,
+header nav a.nav-contact::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  background-image: url("../img/sprite.png");
+  background-repeat: no-repeat;
+  background-size: 96px 32px;
+}
+
+header nav a.nav-home::before {
+  background-position: 0 0;
+}
+
+header nav a.nav-work::before {
+  background-position: -32px 0;
+}
+
+header nav a.nav-contact::before {
+  background-position: -64px 0;
+}
+
+/* ===== Week 13: CSS Grid project layout ===== */
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* ===== Week 12: Flexbox project grid ===== */
+
+/* ===== Week 12: Responsive breakpoints ===== */
+
+/* Medium screens (900px and below): slightly tighter spacing */
+@media (max-width: 900px) {
+ section { padding: 10px; }
+ header nav a { padding: 10px 12px; }
+}
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+/* Small screens (600px and below): stack nav + simplify grid */
+@media (max-width: 600px) {
+ header nav li { float: none; }
+header nav a {
+  display: flex;
+  align-items: center;
+  border-right: none;
+  border-bottom: 1px solid #ccc;
+}
+ .projects .project { min-width: 0; }
+}
+
+/* ===== Week 13: CSS Grid project layout ===== */
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+
+/* Medium screens: 2 project columns */
+@media (max-width: 900px) {
+
+  section {
+    padding: 10px;
+  }
+
+  header nav a {
+    padding: 10px 12px;
+  }
+
+  .projects {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.projects .project:hover,
+button[type="submit"]:hover {
+  transform: none;
+}
+
+/* Small screens: stacked navigation + 1 project column */
+@media (max-width: 600px) {
+
+  header nav li {
+    float: none;
+  }
+
+  header nav a {
+    display: block;
+    border-right: none;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .projects {
+    grid-template-columns: 1fr;
+  }
+
+}
+.projects .project {
+  min-width: 0;
+  overflow-wrap: break-word;
+  padding: 16px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.10);
+  transition: transform 180ms ease,
+              box-shadow 180ms ease;
+}
+
+.projects .project h3 {
+  margin-top: 0;
+}
+
+.projects .project p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* ===== Week 14: Projects Grid (lecture pattern) ===== */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+/* Featured card spans taller on larger screens (desktop) */
+@media screen and (min-width: 850px) {
+  .projects .project.featured {
+    grid-row: span 2;
+    display: grid;
+    align-content: center;
+    font-size: 1.05rem;
+  }
+}
+
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+textarea {
+  width: 100%;
+}
+
+fieldset {
+  min-width: 0;
+}
+
+main {
+  overflow-wrap: break-word;
+}
+/* ===== Week 14: Project card polish ===== */
+.projects .project {
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.10);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.projects .project:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.14);
+}
+
+/* ===== Week 14: Nav interaction feedback ===== */
+header nav a {
+  transition: background-color 160ms ease;
+}
+
+header nav a:hover {
+  background-color: rgba(0,0,0,0.06);
+}
+
+header nav a:focus {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* ===== Week 14: Submit button polish ===== */
+button[type="submit"] {
+  border-radius: 8px;
+  padding: 10px 14px;
+  transition: transform 160ms ease;
+}
+
+button[type="submit"]:hover {
+  transform: translateY(-2px);
+}
+
+button[type="submit"]:focus {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+/* ===== Week 14: Simple animation ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Apply to hero text (you already have .hero-inner from Week 11) */
+.hero-inner {
+  animation: fadeInUp 500ms ease-out;
+}
+
+/* ===== Week 14: Respect reduced motion preferences ===== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+button[type="submit"] {
+  background-color: #900b0b;
+  color: #fff;
+  border: 1px solid #900b0b;
+  border-radius: 8px;
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: transform 160ms ease;
+}
+
